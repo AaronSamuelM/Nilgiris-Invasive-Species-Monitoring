@@ -1,0 +1,7 @@
+names:
+- Cestrum
+nc: 1
+path: D:\Nilgiris\training\..\data\weed_dataset
+test: test/images
+train: train/images
+val: val/images

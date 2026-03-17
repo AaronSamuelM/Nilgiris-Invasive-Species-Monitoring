@@ -1,0 +1,243 @@
+.weed-map-container {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.leaflet-container {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Map Toolbar */
+.map-toolbar {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.toolbar-btn {
+  padding: 8px 16px;
+  border: 2px solid #e5e7eb;
+  background: white;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.toolbar-btn:hover {
+  background: #f5f5f5;
+  border-color: #525252;
+}
+
+.toolbar-btn.active {
+  background: #e5e5e5;
+  border-color: #1a1a1a;
+  color: #000000;
+}
+
+.toolbar-btn.delete-active {
+  background: #d4d4d4;
+  border-color: #1a1a1a;
+  color: #000000;
+  animation: pulse-delete 2s infinite;
+}
+
+@keyframes pulse-delete {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+.buffer-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  border-left: 2px solid #e5e7eb;
+  margin-left: 8px;
+}
+
+.buffer-control label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.buffer-slider {
+  width: 80px;
+  cursor: pointer;
+}
+
+/* Delete Mode Indicator */
+.delete-mode-indicator {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  background: #e5e5e5;
+  border: 3px solid #1a1a1a;
+  border-radius: 12px;
+  padding: 12px 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  animation: float-indicator 3s ease-in-out infinite;
+}
+
+@keyframes float-indicator {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-5px); }
+}
+
+.indicator-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.indicator-icon {
+  font-size: 24px;
+}
+
+.indicator-text {
+  font-size: 16px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.indicator-help {
+  font-size: 13px;
+  color: #404040;
+  font-style: italic;
+}
+
+/* Popup styles */
+.detection-popup,
+.hotspot-popup,
+.most-invaded-popup {
+  font-family: 'Inter', sans-serif;
+  min-width: 200px;
+}
+
+.detection-popup h4,
+.hotspot-popup h3,
+.most-invaded-popup h3 {
+  margin: 0 0 10px 0;
+  color: #1f2937;
+  font-weight: 700;
+}
+
+.detection-popup p,
+.hotspot-popup p,
+.most-invaded-popup p {
+  margin: 5px 0;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.species-breakdown {
+  margin-top: 10px;
+  padding: 8px;
+  background-color: #f3f4f6;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.species-breakdown strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #1f2937;
+}
+
+.species-breakdown div {
+  padding: 2px 0;
+  color: #6b7280;
+}
+
+/* Legend */
+.map-legend {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  min-width: 150px;
+}
+
+.map-legend h4 {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  margin: 8px 0;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.legend-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  margin-right: 10px;
+  border: 2px solid white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.legend-icon.heatmap {
+  background: linear-gradient(135deg, #a3a3a3, #525252);
+  opacity: 0.6;
+}
+
+.legend-icon.buffer {
+  background: transparent;
+  border: 2px dashed #9ca3af;
+  opacity: 0.5;
+}
+
+/* Custom marker styles */
+.custom-weed-marker {
+  background: transparent;
+  border: none;
+}
+
+.alert-marker {
+  background: transparent;
+  border: none;
+}
+
+/* Leaflet popup customization */
+.leaflet-popup-content-wrapper {
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.leaflet-popup-tip {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Crosshair cursor for delete mode */
+.leaflet-container.leaflet-grab {
+  cursor: crosshair !important;
+}
